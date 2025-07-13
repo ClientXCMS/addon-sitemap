@@ -54,7 +54,7 @@ class SitemapService
     {
         if (app('extension')->extensionIsEnabled('page')) {
             /** @var Page[] $pages */
-            $pages = Page::getAvailable();
+            $pages = Page::getAvailable()->get();
             $items = [];
             foreach ($pages as $page) {
                 $items[] = (new UrlSEO)->setUrl(route('page.show', $page->slug))
