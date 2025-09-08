@@ -52,18 +52,17 @@ class SitemapService
 
     public static function getPages()
     {
+        $items = [];
         if (app('extension')->extensionIsEnabled('page')) {
             /** @var Page[] $pages */
             $pages = Page::getAvailable()->get();
-            $items = [];
             foreach ($pages as $page) {
                 $items[] = (new UrlSEO)->setUrl(route('page.show', $page->slug))
                     ->setFrequency(UrlSEO::MONTHLY)
                     ->setLastEdit($page->updated_at ? $page->updated_at->format('Y-m-d') : date('Y-m-d'))
                     ->setPriority(0.5);
             }
-
-            return $items;
         }
+        return $items;
     }
 }
