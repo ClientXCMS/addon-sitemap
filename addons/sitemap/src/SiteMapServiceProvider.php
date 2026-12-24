@@ -10,6 +10,11 @@ class SiteMapServiceProvider extends BaseAddonServiceProvider
 {
     protected string $uuid = 'sitemap';
 
+    protected function adminPermission(): string
+    {
+        return Permission::MANAGE_PERSONALIZATION;
+    }
+
     public function boot()
     {
         $setting = $this->app['settings'];
